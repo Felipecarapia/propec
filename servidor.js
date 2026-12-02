@@ -1,3 +1,5 @@
+// Servidor local (npm start). Na Vercel não é usado: o site sai de public/ e a API de api/.
+// O nome não é server.js de propósito, para a Vercel não tratá-lo como servidor do site inteiro.
 import http from 'node:http';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';

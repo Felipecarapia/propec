@@ -62,7 +62,7 @@ Localmente continua igual: `npm start`. O coletor do Google Maps (`/api/import`)
 ## Estrutura
 
 ```
-server.js        servidor HTTP: arquivos do site, /api/config, /api/search (senha + limite)
+servidor.js      servidor local: arquivos do site, /api/config, /api/search (senha + limite)
 lib/places.js    chamada à Google Places API, telefone → WhatsApp, classificação do site
 lib/demo.js      dados falsos do modo demonstração
 public/          o site (HTML, CSS, JS, sem framework)
