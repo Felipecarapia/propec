@@ -1,5 +1,6 @@
 import { enhanceSelect } from './ui/select.js';
 import { initNichePicker } from './ui/niche-picker.js';
+// O nome não é app.js/server.js/index.js de propósito: a Vercel trataria o arquivo como servidor do site.
 import { initSpotlight, countTo, toast } from './ui/fx.js';
 
 // ---------- armazenamento local (por navegador) ----------

@@ -4,7 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { handleApi, send, DEMO, APP_PASSWORD } from './lib/app.js';
+import { handleApi, send, DEMO, APP_PASSWORD } from './lib/rotas.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
