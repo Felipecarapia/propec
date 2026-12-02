@@ -41,19 +41,17 @@ APP_PASSWORD=uma-senha-forte
 
 Cada busca (e cada "carregar mais") é **1 requisição** que traz até 20 negócios. Como pedimos telefone, site e nota, ela cai na faixa **Text Search Enterprise** do Google. O Google dá uma quantidade gratuita por mês e cobra o que passar disso. Os valores mudam, então confira em https://developers.google.com/maps/billing-and-pricing/pricing. O Google devolve **no máximo 60 resultados** (3 páginas) por busca. Para ver mais negócios, refine pela região: "dentistas" em "Pituba, Salvador", depois em "Barra, Salvador" e assim por diante.
 
-## Colocar online (Render, plano gratuito)
+## Colocar online (Vercel)
 
-1. Suba esta pasta para um repositório no GitHub. O `.env` **não vai junto**, porque está no `.gitignore`.
-2. Em https://render.com, clique em **New → Web Service** e escolha o repositório.
-3. Configure:
-   - **Build command:** deixe vazio (ou `npm install`)
-   - **Start command:** `npm start`
-4. Em **Environment**, adicione `APP_PASSWORD`. A `GOOGLE_PLACES_API_KEY` é opcional: sem ela, o app usa só os nichos coletados em `data/base.json`.
-5. Faça o deploy e passe o link e a senha para quem vai usar.
+1. Suba esta pasta para um repositório **privado** no GitHub. O `.env` **não vai junto**, porque está no `.gitignore`.
+2. Em https://vercel.com, clique em **Add New → Project** e importe o repositório.
+3. Deixe **Framework Preset** como **Other** e não mude os comandos: o `vercel.json` já diz que o site está em `public/` e a API em `api/`.
+4. Em **Environment Variables**, adicione `APP_PASSWORD`. A `GOOGLE_PLACES_API_KEY` é opcional: sem ela, o app usa só os nichos coletados em `data/base.json`.
+5. Clique em **Deploy** e passe o link e a senha para quem vai usar.
 
 > Online, **sempre** defina `APP_PASSWORD`. Sem ela, qualquer pessoa que achar o link vê a sua base de contatos (e, com a chave do Google, faz buscas na sua conta).
 
-Também funciona em Railway, Fly.io ou numa VPS: é só um `node server.js` que lê a variável `PORT`.
+Localmente continua igual: `npm start`. O coletor do Google Maps (`/api/import`) só funciona no seu computador.
 
 ## Bom saber
 
